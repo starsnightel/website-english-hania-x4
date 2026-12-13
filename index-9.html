@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive English Wajib study guide for Unit 1 Big Decisions and Unit 2 A Hard Life.">
+<title>English Study Corner | Unit 1 & 2</title>
+<style>
+:root{--ink:#302b3b;--muted:#706b7c;--cream:#fffaf1;--paper:#fff;--yellow:#f4c95d;--gold:#bd8d24;--pink:#f3dce4;--purple:#75639a;--mint:#dceee7;--line:#eee5d8;--shadow:0 16px 45px #3b2c2410}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+header{position:sticky;top:0;z-index:10;background:#fffaf1eF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:900;letter-spacing:.3px;color:var(--purple)}.brand span{color:var(--gold)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:700;padding:8px 12px;border-radius:30px}nav a:hover{background:var(--pink)}
+main{max-width:1100px;margin:auto;padding:28px 22px 70px}
+.hero{padding:55px 38px;border-radius:30px;background:linear-gradient(125deg,#f8e7b9,#f5dfe7 58%,#e5e1f3);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.75rem;font-weight:900;color:#826326}
+h1{font-size:clamp(2.4rem,7vw,4.7rem);line-height:1.04;margin:12px 0;color:#332b40;letter-spacing:-2px}
+.hero p{max-width:620px;color:#514b5b;font-size:1.08rem}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.pill{background:#ffffffb8;padding:8px 13px;border-radius:30px;font-size:.88rem;font-weight:700}
+.hero-art{position:absolute;right:4%;bottom:10%;font-size:clamp(4rem,12vw,8rem);opacity:.28}
+.section{margin-top:48px;scroll-margin-top:90px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}
+.kicker{color:var(--gold);font-weight:900;text-transform:uppercase;letter-spacing:1.7px;font-size:.75rem}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:2px 0 0;line-height:1.15}
+h3{margin:0 0 10px;font-size:1.2rem}
+p{margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.card.soft-yellow{background:#fff7df}.card.soft-pink{background:#fff2f5}.card.soft-mint{background:#eff8f3}.card.soft-purple{background:#f4f1fb}
+.unit-banner{display:flex;align-items:center;gap:15px;margin-bottom:17px}
+.unit-number{width:55px;height:55px;display:grid;place-items:center;border-radius:17px;background:var(--yellow);font-size:1.5rem;font-weight:900}
+.unit2 .unit-number{background:#c8bfdf}
+.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#f5ebd1;color:#72591d;font-size:.76rem;font-weight:800;margin:3px 4px 3px 0}
+.formula{background:#f7f4ef;padding:12px 14px;border-radius:12px;font-family:ui-monospace,monospace;font-size:.9rem;overflow-wrap:anywhere;margin:10px 0}
+.example{border-left:3px solid var(--yellow);padding:6px 12px;margin:8px 0;color:#514b5b}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+.vocab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.word{padding:9px 11px;border-radius:11px;background:#faf7f2;font-size:.92rem}.word b{color:var(--purple)}
+.note{font-size:.88rem;color:var(--muted)}
+.quiz-wrap{background:#f4f1fb;border-radius:24px;padding:24px}
+.question{background:white;border-radius:15px;padding:16px;margin:12px 0;border:1px solid #e9e3f1}
+.question p{font-weight:800;margin:0 0 10px}
+.option{display:block;margin:7px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.option:hover{background:#fff8e8}.option input{margin-right:8px}
+button{border:0;border-radius:30px;padding:12px 20px;background:var(--purple);color:white;font-weight:800;font-size:.95rem;cursor:pointer}
+button:hover{filter:brightness(1.08)}button.secondary{background:#e9e2f3;color:#4a3c66}
+#result{font-weight:800;margin:14px 0;min-height:28px}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line);font-size:.88rem}
+.small-heading{font-size:.95rem;text-transform:uppercase;letter-spacing:1px;color:var(--purple);font-weight:900;margin-bottom:8px}
+@media(max-width:700px){.nav{align-items:flex-start;flex-direction:column}.nav nav{width:100%}nav a{padding:7px 9px}.hero{padding:38px 23px}.hero-art{right:5%;bottom:3%}.grid{grid-template-columns:1fr}.vocab{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}main{padding:18px 14px 50px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">✦ English <span>Study Corner</span></div>
+<nav aria-label="Main navigation"><a href="#home">Home</a><a href="#unit1">Unit 1</a><a href="#unit2">Unit 2</a><a href="#quiz">Quiz</a></nav></div></header>
+<main>
+<section class="hero" id="home">
+<div class="eyebrow">Bahasa Inggris Wajib · Class X.4</div>
+<h1>Learn today.<br>Choose your tomorrow.</h1>
+<p>An interactive study guide for <b>Unit 1: Big Decisions</b> and <b>Unit 2: A Hard Life</b>. Explore the themes, review grammar, build vocabulary, and test what you have learned.</p>
+<div class="meta"><span class="pill">Student: Hania Putri Salsabila</span><span class="pill">English Wajib</span><span class="pill">Unit 1 &amp; Unit 2</span></div>
+<div class="hero-art" aria-hidden="true">📚 ✨</div>
+</section>
+
+<section class="section" id="unit1">
+<div class="unit-banner"><div class="unit-number">01</div><div><div class="kicker">Unit One</div><h2>Big Decisions</h2></div></div>
+<div class="grid">
+<article class="card soft-yellow"><div class="small-heading">Topic &amp; theme</div>
+<p>This unit is about making important choices for the future after leaving school. It explores study, work, travel, volunteering, personal goals, resolutions, and managing stress.</p>
+<p><b>Communication focus:</b> talking about the future, complaining, and talking about worrying.</p>
+<p class="note">The textbook reading “What next?” presents John thinking about his next step, with advice from Amy, Mark, and Pauline.</p></article>
+<article class="card"><div class="small-heading">Key ideas</div>
+<ul><li>Think carefully before making a big decision.</li><li>Consider university, work, travel, or a gap year.</li><li>Choose goals that are meaningful to you.</li><li>Manage stress by sharing feelings, being patient, sleeping enough, and exercising.</li></ul></article>
+</div>
+<div class="section">
+<div class="section-head"><div><div class="kicker">Grammar focus</div><h2>Present tenses — review</h2></div></div>
+<div class="grid">
+<article class="card"><h3>1. Present Simple</h3><p>Habits, routines, and general facts.</p><div class="formula">(+): S + V1(s/es)<br>(−): S + do/does + not + V1<br>(?): Do/Does + S + V1?</div><p class="note">Time markers: always, usually, often, sometimes, every day.</p><div class="example">She studies English every evening.</div><div class="example">He doesn't travel every month.</div><div class="example">Do they work after school?</div></article>
+<article class="card"><h3>2. Present Continuous</h3><p>Actions happening now or around the time of speaking.</p><div class="formula">(+): S + am/is/are + V-ing<br>(−): S + am/is/are + not + V-ing<br>(?): Am/Is/Are + S + V-ing?</div><p class="note">Time markers: now, right now, at the moment, today.</p><div class="example">I am thinking about my future.</div><div class="example">She isn't sleeping now.</div><div class="example">Are you studying for the test?</div></article>
+<article class="card"><h3>3. Present Perfect</h3><p>Past actions connected to the present; the exact time is not stated.</p><div class="formula">(+): S + have/has + V3<br>(−): S + have/has + not + V3<br>(?): Have/Has + S + V3?</div><p class="note">Time markers: already, yet, just, ever, never, since, for.</p><div class="example">I have made a resolution.</div><div class="example">He hasn't found a job yet.</div><div class="example">Have you ever travelled abroad?</div></article>
+<article class="card"><h3>4. Present Perfect Continuous</h3><p>Actions that started in the past and are still continuing.</p><div class="formula">(+): S + have/has + been + V-ing<br>(−): S + have/has + not + been + V-ing<br>(?): Have/Has + S + been + V-ing?</div><p class="note">Time markers: for, since, lately, recently, all day.</p><div class="example">I have been studying for two hours.</div><div class="example">She hasn't been sleeping well.</div><div class="example">Have they been waiting long?</div></article>
+</div>
+</div>
+<div class="section">
+<div class="section-head"><div><div class="kicker">Grammar focus</div><h2>Future forms — review</h2></div></div>
+<div class="grid">
+<article class="card soft-mint"><h3>Present Continuous for arrangements</h3><div class="formula">S + am/is/are + V-ing + future time</div><p>Use for a fixed arrangement.</p><div class="example">We're meeting our teacher tomorrow.</div><div class="example">I'm not travelling this weekend.</div><div class="example">Are you visiting your aunt on Friday?</div></article>
+<article class="card soft-mint"><h3>Be going to for intentions / plans</h3><div class="formula">(+): S + am/is/are + going to + V1<br>(−): S + am/is/are + not + going to + V1<br>(?): Am/Is/Are + S + going to + V1?</div><p>Use for plans and intentions, or predictions based on evidence.</p><div class="example">I'm going to apply for a course.</div><div class="example">She isn't going to give up.</div><div class="example">Are they going to travel?</div></article>
+<article class="card soft-mint"><h3>Will for predictions / decisions</h3><div class="formula">(+): S + will + V1<br>(−): S + will not (won't) + V1<br>(?): Will + S + V1?</div><p>Use for predictions, promises, offers, or decisions made at the moment.</p><div class="example">I think you will do well.</div><div class="example">He won't forget your advice.</div><div class="example">Will you help me?</div></article>
+</div>
+</div>
+<div class="section">
+<div class="section-head"><div><div class="kicker">Key vocabulary</div><h2>Life plans &amp; making changes</h2></div></div>
+<div class="card"><div class="vocab">
+<div class="word"><b>make a resolution</b> — decide on a positive change. <i>I made a resolution to study more.</i></div>
+<div class="word"><b>give something up</b> — stop doing something. <i>He gave up smoking.</i></div>
+<div class="word"><b>do well</b> — be successful. <i>She did well in her exams.</i></div>
+<div class="word"><b>struggle with</b> — find something difficult. <i>I struggle with maths.</i></div>
+<div class="word"><b>take something up</b> — start a hobby or activity. <i>He took up painting.</i></div>
+<div class="word"><b>take the chance</b> — use an opportunity. <i>Take the chance to learn.</i></div>
+<div class="word"><b>get into the habit</b> — start doing something regularly. <i>Get into the habit of reading.</i></div>
+<div class="word"><b>change your ways</b> — do things differently. <i>She changed her ways.</i></div>
+<div class="word"><b>retire</b> — stop working because of age. <i>My uncle plans to retire.</i></div>
+<div class="word"><b>travel the world</b> — visit many countries. <i>They want to travel the world.</i></div>
+<div class="word"><b>start a career</b> — begin a profession. <i>He wants to start a career in teaching.</i></div>
+<div class="word"><b>get a degree</b> — complete university study. <i>She hopes to get a degree.</i></div>
+<div class="word"><b>start a family</b> — begin family life. <i>They plan to start a family.</i></div>
+<div class="word"><b>settle down</b> — begin a stable, quieter life. <i>He wants to settle down.</i></div>
+<div class="word"><b>get promoted</b> — move to a higher position. <i>She worked hard and got promoted.</i></div>
+</div></div>
+</div>
+</section>
+
+<section class="section unit2" id="unit2">
+<div class="unit-banner"><div class="unit-number">02</div><div><div class="kicker">Unit Two</div><h2>A Hard Life</h2></div></div>
+<div class="grid">
+<article class="card soft-purple"><div class="small-heading">Topic &amp; theme</div>
+<p>This unit focuses on talking about the past and learning about people who experienced difficult lives and made a difference. The reading tells the stories of James Ramsay and Mary Prince, and introduces the history of the slave trade.</p>
+<p><b>Communication focus:</b> talking about the past.</p></article>
+<article class="card"><div class="small-heading">Other unit topics</div>
+<ul><li>A short history of bathing in the UK.</li><li>The passenger pigeon and extinction.</li><li>Animal rights and protecting endangered species.</li><li>Historical experiences and social change.</li></ul>
+<p class="note">The textbook contents list “would and used to” as another grammar point in Unit 2.</p></article>
+</div>
+<div class="section">
+<div class="section-head"><div><div class="kicker">Grammar focus</div><h2>Narrative tenses — review</h2></div></div>
+<div class="grid">
+<article class="card"><h3>1. Past Simple</h3><p>Completed actions in the past.</p><div class="formula">(+): S + V2<br>(−): S + did not + V1<br>(?): Did + S + V1?</div><p class="note">Time markers: yesterday, last week, in 1831, ago.</p><div class="example">Mary Prince was born in Bermuda.</div><div class="example">Ramsay did not forget the experience.</div><div class="example">Did he write about his experiences?</div></article>
+<article class="card"><h3>2. Past Continuous</h3><p>Actions in progress at a particular time in the past; often sets the scene.</p><div class="formula">(+): S + was/were + V-ing<br>(−): S + was/were + not + V-ing<br>(?): Was/Were + S + V-ing?</div><p class="note">Common link: while; often paired with when + Past Simple.</p><div class="example">The ship was sailing when a slave ship approached.</div><div class="example">They weren't working at night.</div><div class="example">Was Ramsay watching the situation?</div></article>
+<article class="card"><h3>3. Past Perfect Simple</h3><p>An action completed before another past time or action.</p><div class="formula">(+): S + had + V3<br>(−): S + had not + V3<br>(?): Had + S + V3?</div><p class="note">Common markers: before, after, by the time, already.</p><div class="example">Many slaves had died of disease.</div><div class="example">She hadn't seen her family for years.</div><div class="example">Had they left before the ship arrived?</div></article>
+<article class="card"><h3>4. Past Perfect Continuous</h3><p>An action that continued for a period before a certain time in the past.</p><div class="formula">(+): S + had + been + V-ing<br>(−): S + had not + been + V-ing<br>(?): Had + S + been + V-ing?</div><p class="note">Common markers: for, since, before, until then.</p><div class="example">She had been working there for months.</div><div class="example">He hadn't been living there long.</div><div class="example">Had they been waiting for hours?</div></article>
+</div>
+</div>
+<div class="section">
+<div class="section-head"><div><div class="kicker">Grammar focus</div><h2>Would &amp; used to</h2></div></div>
+<div class="card soft-purple">
+<p>These forms are listed in the Unit 2 contents. They are used to describe past habits or repeated past actions; <b>used to</b> can also describe past states that are no longer true.</p>
+<div class="grid">
+<div><h3>Used to</h3><div class="formula">(+): S + used to + V1<br>(−): S + didn't use to + V1<br>(?): Did + S + use to + V1?</div><div class="example">People used to wash with cold water.</div><div class="example">I didn't use to enjoy history.</div><div class="example">Did you use to live here?</div></div>
+<div><h3>Would</h3><div class="formula">(+): S + would + V1<br>(−): S + wouldn't + V1<br>(?): Would + S + V1?</div><div class="example">Every evening, he would tell stories.</div><div class="example">She wouldn't miss her daily walk.</div><div class="example">Would they visit the public baths?</div></div>
+</div><p class="note">Note: “would” is generally used for repeated past actions, not past states. The examples here are original study examples, not quotations from the textbook.</p>
+</div>
+</div>
+<div class="section">
+<div class="section-head"><div><div class="kicker">Key vocabulary</div><h2>Descriptive verbs &amp; time periods</h2></div></div>
+<div class="card"><h3>Descriptive verbs</h3><p class="note">The textbook highlights these verbs for making narratives more dramatic.</p><div class="vocab">
+<div class="word"><b>beg</b> — ask urgently for something. <i>They begged for help.</i></div>
+<div class="word"><b>demolish</b> — knock down a building. <i>The old building was demolished.</i></div>
+<div class="word"><b>enrage</b> — make someone very angry. <i>The decision enraged people.</i></div>
+<div class="word"><b>force</b> — make someone do something. <i>They were forced to leave.</i></div>
+<div class="word"><b>shock</b> — surprise or upset greatly. <i>The news shocked everyone.</i></div>
+<div class="word"><b>smash</b> — break something violently. <i>The glass smashed.</i></div>
+<div class="word"><b>strike</b> — hit someone or something. <i>The storm struck the coast.</i></div>
+</div>
+<h3 style="margin-top:20px">Historical time expressions</h3><div class="vocab">
+<div class="word"><b>century</b> — a period of 100 years.</div><div class="word"><b>medieval times</b> — the Middle Ages.</div>
+<div class="word"><b>by the early 1800s</b> — before or around the beginning of the 19th century.</div><div class="word"><b>in 1831</b> — a specific year in the past.</div>
+<div class="word"><b>for a few months</b> — a duration of several months.</div><div class="word"><b>in the 19th century</b> — from 1801 to 1900.</div>
+<div class="word"><b>at the same time</b> — during the same period.</div><div class="word"><b>eventually</b> — in the end, after some time.</div>
+</div></div>
+</div>
+<div class="grid">
+<article class="card soft-mint"><h3>Reading: They Made a Difference</h3><p>James Ramsay witnessed the suffering of enslaved people, later helped them, and wrote about his experiences. Mary Prince was born in Bermuda in 1788 and later told her life story in a book published by the Anti-Slavery Society in 1831.</p></article>
+<article class="card soft-yellow"><h3>Reading: A Short History of Bathing in the UK</h3><p>The text describes how bathing changed over time: from public baths and washing with limited access to hot water, to more homes having indoor bathrooms and running water.</p></article>
+</div>
+</section>
+
+<section class="section" id="quiz">
+<div class="section-head"><div><div class="kicker">Check your understanding</div><h2>Interactive practice quiz</h2></div></div>
+<p>Choose one answer for each question. There are 5 questions from each unit. Your score appears when you submit.</p>
+<div class="quiz-wrap"><div id="questions"></div><button id="submitQuiz">Check my answers</button> <button class="secondary" id="resetQuiz">Try again</button><div id="result" aria-live="polite"></div><div id="feedback"></div></div>
+</section>
+</main>
+<footer>Made for learning · English Wajib · Class X.4<br>Hania Putri Salsabila</footer>
+<script>
+const quiz = [
+{unit:"Unit 1",q:"Which tense describes a daily routine?",opts:["Present Simple","Present Continuous","Past Perfect","Future Continuous"],a:0,why:"Present Simple is used for habits and routines."},
+{unit:"Unit 1",q:"Choose the correct sentence for an action happening now.",opts:["I study now.","I am studying now.","I studied now.","I have study now."],a:1,why:"Present Continuous = am/is/are + verb-ing."},
+{unit:"Unit 1",q:"Which sentence uses the Present Perfect?",opts:["She makes a plan.","She is making a plan.","She has made a plan.","She will make a plan."],a:2,why:"Present Perfect = have/has + past participle (V3)."},
+{unit:"Unit 1",q:"Which form is commonly used for a fixed future arrangement?",opts:["Past Simple","Present Continuous","Past Perfect","Present Perfect Continuous"],a:1,why:"Present Continuous can describe arranged future plans."},
+{unit:"Unit 1",q:"“I think they ___ do well.” Choose the best word.",opts:["did","are","will","have"],a:2,why:"Will is commonly used for predictions."},
+{unit:"Unit 2",q:"Which tense describes a completed action in the past?",opts:["Present Simple","Past Simple","Past Continuous","Present Perfect Continuous"],a:1,why:"Past Simple describes finished past actions."},
+{unit:"Unit 2",q:"Complete: “The ship ___ when another ship approached.”",opts:["was sailing","sails","has sailed","will sail"],a:0,why:"Past Continuous sets the scene for an action in progress."},
+{unit:"Unit 2",q:"Which form shows an action completed before another past action?",opts:["Past Simple","Past Continuous","Past Perfect Simple","Present Perfect"],a:2,why:"Past Perfect Simple = had + V3."},
+{unit:"Unit 2",q:"Choose the correct negative form: “She ___ use to live here.”",opts:["didn't","doesn't","hadn't","isn't"],a:0,why:"The negative form is didn't use to + base verb."},
+{unit:"Unit 2",q:"Which verb means “make someone very angry”?",opts:["beg","enrage","demolish","retire"],a:1,why:"Enrage means to make someone very angry."}
+];
+const root=document.getElementById("questions");
+quiz.forEach((item,i)=>{
+ const box=document.createElement("div");box.className="question";
+ const title=document.createElement("p");title.textContent=(i+1)+". ["+item.unit+"] "+item.q;box.appendChild(title);
+ item.opts.forEach((opt,j)=>{const label=document.createElement("label");label.className="option";label.innerHTML='<input type="radio" name="q'+i+'" value="'+j+'"> '+opt;box.appendChild(label)});
+ root.appendChild(box);
+});
+document.getElementById("submitQuiz").addEventListener("click",()=>{
+ let score=0,answered=0;let lines=[];
+ quiz.forEach((item,i)=>{const chosen=document.querySelector('input[name="q'+i+'"]:checked');if(chosen){answered++;if(Number(chosen.value)===item.a)score++;lines.push('<p>'+(i+1)+'. '+(Number(chosen.value)===item.a?'✅ Correct':'❌ Correct answer: '+item.opts[item.a])+' — '+item.why+'</p>')}else{lines.push('<p>'+(i+1)+'. ⚠️ Not answered. Correct answer: '+item.opts[item.a]+'. '+item.why+'</p>')}});
+ document.getElementById("result").textContent="Your score: "+score+"/10 · Answered: "+answered+"/10";
+ document.getElementById("feedback").innerHTML=lines.join("");
+});
+document.getElementById("resetQuiz").addEventListener("click",()=>{document.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);document.getElementById("result").textContent="";document.getElementById("feedback").innerHTML="";});
+</script>
+</body>
+</html>
